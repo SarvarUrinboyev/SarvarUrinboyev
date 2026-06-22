@@ -1,76 +1,122 @@
 # Sarvar Urinboyev
 
-**Senior Full-Stack Engineer — Java/Spring Boot · React Native · Next.js · DevOps**
+### Senior Full-Stack & AI Engineer
 
-I design, build, and operate production systems end to end. My flagship work is two **live, production** platforms for the Uzbekistan market — a four-client ride-hailing platform and a multi-tenant POS SaaS — each backed by a hardened Spring Boot service, a real test suite, versioned database migrations, and full observability. I work across the entire stack: backend (Java 17/21, Spring Boot 3), mobile (React Native/Expo, Flutter), web (Next.js 14, React, Vite), and DevOps (Docker, Nginx, GitHub Actions, VPS).
+`Java / Spring Boot` · `Python / AI` · `React / Next.js` · `React Native / Expo` · `PostgreSQL` · `Docker`
 
-> Most of my code comments and commit messages are in Uzbek (my product language); architecture and APIs below are described in English.
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-72f6b1?style=for-the-badge&logo=github)](https://sarvarurinboyev.github.io/portfolio/)
+[![SlopGuard CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/slopguard/slopguard.yml?branch=main&style=for-the-badge&label=SlopGuard%20CI)](https://github.com/SarvarUrinboyev/slopguard/actions)
 
----
+## Qisqacha
 
-## Flagship Production Systems
+Men backend, web, mobil ilova, AI va infratuzilmani yagona mahsulot sifatida loyihalab, productiongacha olib boradigan full-stack muhandisman. Asosiy ishlarim O‘zbekiston bozori uchun yaratilgan retail/POS, transport, ta’lim va AI platformalaridir.
 
-### TEZGO / TEZYOL — Ride-Hailing Platform (live)
-A full ride-hailing platform for the Uzbek market, built as a monorepo with **four coordinated clients on one backend**: a passenger app and a driver app (React Native / Expo SDK 54), plus a combined admin + operator dispatch panel (Next.js 14 App Router). Passengers book and track rides live; drivers accept trips and run a taximeter; human operators dispatch from a web panel; admins manage tariffs, promos, withdrawals, and analytics.
+Muhandislik yondashuvim:
 
-**Backend (Spring Boot 3 / Java 17):**
-- ~16K LOC across **11 controllers exposing 138 REST endpoints**, 37 services, 15 JPA entities/repositories
-- **35+ Flyway migrations** — real, evolving production schema
-- Custom **matching + pricing engine**: weighted proximity/activity scoring, surge pricing, timezone-aware automatic night-fare windows, and a full taximeter lifecycle (pause/resume waiting-fee, idempotent finish)
-- Real-time dispatch and live location over **WebSocket / STOMP**
-- **227 tests across 50 suites**, including a JWT penetration test, an operator privilege-isolation test, and trip-ownership guards — run in CI against real PostgreSQL + Redis containers
-- Hardened: stateless JWT (access + refresh), Redis-backed OTP + IP rate limiting (Bucket4j), fail-closed token blacklist, full OWASP security-header set, role-segregated authorization (DRIVER / PASSENGER / ADMIN / OPERATOR)
-- Observability: Sentry, Prometheus/Micrometer, Actuator health, correlation-id filter; k6 load tests scripted for 1000–2000 req/s
-- **Multi-job GitHub Actions CI**: backend tests on Postgres 16 + Redis 7 service containers, frontend `tsc` checks, hardcoded-secret scan, and docker-compose validation
+- xavfsizlik va tenant isolation — arxitekturaning birinchi qismi;
+- test, migration, CI va observability — mahsulotning majburiy qismi;
+- biznes talabini API, ma’lumotlar modeli va foydalanish tajribasiga to‘liq bog‘lash;
+- proprietary kod va real foydalanuvchi ma’lumotlarini public portfoliodan ajratish.
 
-**Tech:** Java 17 · Spring Boot 3 (Web, Security, Data JPA, WebSocket, Redis) · PostgreSQL · Flyway · Redis · Kafka · Next.js 14 · React 18 + TypeScript · React Native 0.81 / Expo SDK 54 · Docker · Nginx · GitHub Actions · k6 · Payme/Click + Eskiz SMS
+**Portfolio:** [sarvarurinboyev.github.io/portfolio](https://sarvarurinboyev.github.io/portfolio/)
 
 ---
 
-### SavdoPRO — Multi-Tenant POS SaaS (live at savdopro.uz)
-A production cloud point-of-sale platform for Uzbek retail shops (sales/kassa, inventory, customer-debt, IMEI/device lifecycle, fiscalization, reporting), delivered across **web, Electron desktop kiosk, and a mobile app** on a shared Spring Boot 3 / Java 21 backend, with a **separate licensing/billing microservice** (Click/Payme).
+## Engineering profile
 
-- ~68K LOC; **324 backend Java files** (33 controllers, 95 services, 57 entities) plus a 59-file license server
-- **307 automated tests** (215 backend + 92 license-server), gated in CI on every push/PR
-- **47 Flyway migrations**; **35 tagged releases** (v1.4 → v2.3) over 145 conventional commits
-- **Database-layer multi-tenancy done right:** Hibernate `@Filter` row-level security auto-activated by a **fail-closed AOP aspect** that refuses to run a query unscoped rather than risk leaking cross-tenant data — plus a consolidated multi-shop view mode
-- Security: `JwtService` refuses to boot on a weak/placeholder secret; API-key auth filter for the public API; per-tenant rate limiting; WebSocket auth interceptor; admin audit log; all secrets externalized via `${ENV}`
-- Public REST API with **API keys + OpenAPI docs + webhooks**, AI sales-anomaly detection, national-catalogue (MXIK) barcode auto-fill
-- Ops maturity: docker-compose deploy, scripted VPS provisioning, Postgres backup cron + restore drill, Prometheus/Sentry
-
-**Tech:** Java 21 · Spring Boot 3.3 · PostgreSQL · Flyway · Hibernate `@Filter` multi-tenancy · React 18 + Vite · Electron 33 (auto-update) · Flutter/Dart + React Native/Expo mobile · Docker · GitHub Actions · Click/Payme + Telegram + Eskiz SMS
-
----
-
-## Selected Engineering Highlights
-
-- **Concurrency-safe dispatch** — JPA optimistic locking (`@Version`) on the trip state machine eliminates the double-assign race that breaks most taxi-dispatch implementations.
-- **Senior mobile architecture** — the SavdoPRO mobile client (React Native 0.85 / Expo SDK 56, ~8.3K LOC, 36 screens) uses **coalesced refresh-token concurrency control** (N parallel 401s trigger one refresh), per-request AbortController timeouts tuned for real Uzbekistan→Frankfurt latency, automatic HTTP→HTTPS migration, and a from-scratch ESC/POS Bluetooth thermal-receipt engine.
-- **Security as a first-class concern** — BCrypt(12), OWASP response headers, stateless JWT with refresh, multi-layer Redis/Bucket4j rate limiting, fail-closed token blacklist, and automated penetration tests (brute-force, IDOR, JWT-tamper, SQL-injection, rate-limit) across both flagship backends.
-- **Regulatory awareness** — UZ personal-data-law (Buyruq No. 3478) consent-record logging built into both platforms.
+| Yo‘nalish | Amaliy tajriba |
+|---|---|
+| Backend | Java 17/21, Spring Boot 3, FastAPI, REST, WebSocket/STOMP, JWT, RBAC |
+| Data | PostgreSQL, Flyway, Hibernate/JPA, pgvector, Redis, multi-tenancy |
+| Web | Next.js, React, TypeScript, Vite, Electron |
+| Mobile | React Native, Expo, Flutter/Dart, offline-aware API clients |
+| AI | LLM orchestration, RAG, embeddings, multimodal flows, trust-weighted retrieval |
+| DevOps | Docker, Nginx, GitHub Actions, VPS deployment, backups, Prometheus, Sentry |
+| Quality | Unit/integration/security tests, type checking, linting, CI quality gates |
 
 ---
 
-## Breadth
+## Flagship systems
 
-Beyond the two flagships, I build across domains: **AI / quantitative trading systems** (ai-trading-bot, atlas-kvant-tahlilchi, stock_cognition_os, alpha_nexus), a **chemistry-education app** (ChemAcademy / Kimyo), and several **Telegram bots** — 20+ repositories in total.
+### SavdoPRO — multi-tenant retail/POS platform
+
+Retail bizneslari uchun savdo, kassa, ombor, qarzdorlik, IMEI/device lifecycle, hisobot va fiskal integratsiyalarni birlashtirgan platforma.
+
+- Spring Boot 3 / Java 21 backend, React web, Electron desktop va mobil client
+- Hibernate filter + fail-closed AOP orqali database-level tenant isolation
+- Flyway migratsiyalari, audit log, API-key auth, JWT, rate limiting
+- Click/Payme, Telegram, SMS va public API/webhook integratsiyalari
+- backend va licensing service uchun avtomatlashtirilgan testlar va CI
+
+**Public evidence:** [full-stack repository](https://github.com/SarvarUrinboyev/savdopro) · [mobile client](https://github.com/SarvarUrinboyev/savdopro-mobile)
+
+### TezGo / TezYol — real-time mobility platform
+
+Yo‘lovchi va haydovchi mobil ilovalari, operator/admin dispatch panel hamda bitta real-time backendni bog‘laydigan transport platformasi.
+
+- Spring Boot REST API va WebSocket/STOMP live tracking
+- matching/pricing engine, trip state machine va taximeter lifecycle
+- JWT access/refresh, role isolation, Redis-backed OTP/rate limiting
+- PostgreSQL/Flyway, Docker, monitoring va CI
+- passenger, driver, operator va admin oqimlari
+
+**Public evidence:** [backend repository](https://github.com/SarvarUrinboyev/tezgo-backend)
+
+### MexanikAI — AI vehicle diagnostics
+
+O‘zbekiston bozoridagi avtomobillar uchun ko‘p tilli diagnostika yordamchisi. Simptom, DTC va media asosida ehtimoliy sabablar, tekshirish tartibi va manbalarni beradi.
+
+- Python 3.12, FastAPI, aiogram, LangGraph, PostgreSQL/pgvector, Redis
+- RAG, multimodal input va trust-weighted knowledge retrieval
+- **826 unit tests**, **11/11 offline smoke checks**, Ruff va mypy quality gates
+- source code proprietary va private; portfolio’da faqat sanitizatsiya qilingan case study berilgan
+
+### ChemAcademy — education and certification platform
+
+13 tilli web/mobile kimyo ta’limi, real 3D molekulalar, server-side baholash, imtihon va tekshiriladigan sertifikatlar platformasi.
+
+- Next.js 15, Spring Boot 3 / Java 21, Expo/React Native
+- Python chemistry engine with RDKit/Open Babel
+- curriculum-agnostic canonical topic model
+- IGCSE, AP, IB, DTM va IChO yo‘nalishlari
 
 ---
 
-## Tech Stack
+## Public code for technical review
 
-**Backend:** Java 17/21 · Spring Boot 3 (Web, Security, Data JPA, WebSocket, AOP) · PostgreSQL · Flyway · Redis · Kafka · Hibernate
-**Mobile:** React Native · Expo (SDK 54/56) · Flutter / Dart · EAS Build + OTA
-**Web:** Next.js 14 · React 18 · TypeScript · Vite · Electron
-**Security / Infra:** JWT · BCrypt · OWASP headers · Bucket4j · Docker · Nginx · GitHub Actions · k6 · Prometheus · Sentry
-**Integrations:** Payme · Click · Eskiz SMS · Telegram Bot · FCM
+| Repository | Nima ko‘rsatadi |
+|---|---|
+| [SlopGuard](https://github.com/SarvarUrinboyev/slopguard) | Security-focused Node.js CLI + GitHub Action, tests va CI |
+| [SavdoPRO](https://github.com/SarvarUrinboyev/savdopro) | Full-stack Java/React/Electron retail platform |
+| [SavdoPRO Mobile](https://github.com/SarvarUrinboyev/savdopro-mobile) | React Native mobile architecture va API integration |
+| [TezGo Backend](https://github.com/SarvarUrinboyev/tezgo-backend) | Spring Boot backend, auth, dispatch va real-time architecture |
+| [Portfolio](https://github.com/SarvarUrinboyev/portfolio) | Secure public case studies va responsive frontend |
 
 ---
 
-## Contact
+## Selected engineering decisions
 
-- GitHub: [@SarvarUrinboyev](https://github.com/SarvarUrinboyev)
-- Email: _add your preferred contact email_
-- Location: Uzbekistan · Languages: Uzbek, English
+- **Fail-closed multi-tenancy:** tenant context bo‘lmasa query bajarilmaydi.
+- **Concurrency-safe state transitions:** optimistic locking orqali double-assignment va duplicate finish holatlari bloklanadi.
+- **Coalesced token refresh:** parallel `401` javoblari faqat bitta refresh request yaratadi.
+- **Versioned data evolution:** production schema o‘zgarishlari Flyway migrations orqali boshqariladi.
+- **Security gates:** hardcoded-secret scanning, JWT tamper/IDOR/rate-limit testlari va CI checks.
+- **Graceful degradation:** AI provider yoki embedding xizmati ishlamasa, mahsulot nazoratli fallback bilan davom etadi.
 
-*Open to senior full-stack and backend engineering roles.*
+---
+
+## Secure disclosure
+
+Public repolarda production credential, private key, customer data va ichki deployment konfiguratsiyasi saqlanmaydi. Tijoriy yoki proprietary loyihalar source kodi private qoladi; texnik baholash uchun sanitizatsiya qilingan arxitektura, test natijalari va nazoratli access taqdim etiladi.
+
+---
+
+## English summary
+
+Senior full-stack and applied-AI engineer building production-minded systems across backend, web, mobile, data, and infrastructure. My work emphasizes secure architecture, automated tests, versioned database evolution, observability, and reliable delivery—not isolated demos.
+
+**Location:** Uzbekistan
+
+**Languages:** Uzbek, English
+
+**Contact:** [GitHub profile](https://github.com/SarvarUrinboyev)
