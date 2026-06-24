@@ -5,6 +5,10 @@
 `Java / Spring Boot` · `Python / AI` · `React / Next.js` · `React Native / Expo` · `PostgreSQL` · `Docker`
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Live-72f6b1?style=for-the-badge&logo=github)](https://sarvarurinboyev.github.io/portfolio/)
+[![Portfolio CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/portfolio/quality.yml?branch=main&style=for-the-badge&label=Portfolio%20CI)](https://github.com/SarvarUrinboyev/portfolio/actions)
+[![SavdoPRO CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/savdopro/ci.yml?branch=main&style=for-the-badge&label=SavdoPRO%20CI)](https://github.com/SarvarUrinboyev/savdopro/actions)
+[![TezGo CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/tezgo-backend/ci.yml?branch=main&style=for-the-badge&label=TezGo%20CI)](https://github.com/SarvarUrinboyev/tezgo-backend/actions)
+[![Mobile CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/savdopro-mobile/quality.yml?branch=master&style=for-the-badge&label=Mobile%20CI)](https://github.com/SarvarUrinboyev/savdopro-mobile/actions)
 [![SlopGuard CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/slopguard/slopguard.yml?branch=main&style=for-the-badge&label=SlopGuard%20CI)](https://github.com/SarvarUrinboyev/slopguard/actions)
 
 ## Qisqacha
