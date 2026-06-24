@@ -1,15 +1,22 @@
-# Sarvar Urinboyev
+<h1 align="center">Sarvar Urinboyev</h1>
 
-### Senior Full-Stack & AI Engineer
+<p align="center">
+  <strong>Senior Full-Stack &amp; AI Engineer</strong> — I design, build, and run production POS, mobility, education, and AI platforms for the Uzbekistan market.
+</p>
 
-`Java / Spring Boot` · `Python / AI` · `React / Next.js` · `React Native / Expo` · `PostgreSQL` · `Docker`
+<p align="center">
+  <code>Java / Spring Boot</code> · <code>Python / AI</code> · <code>React / Next.js</code> · <code>React Native / Expo</code> · <code>PostgreSQL</code> · <code>Docker</code>
+</p>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-72f6b1?style=for-the-badge&logo=github)](https://sarvarurinboyev.github.io/portfolio/)
-[![Portfolio CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/portfolio/quality.yml?branch=main&style=for-the-badge&label=Portfolio%20CI)](https://github.com/SarvarUrinboyev/portfolio/actions)
-[![SavdoPRO CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/savdopro/ci.yml?branch=main&style=for-the-badge&label=SavdoPRO%20CI)](https://github.com/SarvarUrinboyev/savdopro/actions)
-[![TezGo CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/tezgo-backend/ci.yml?branch=main&style=for-the-badge&label=TezGo%20CI)](https://github.com/SarvarUrinboyev/tezgo-backend/actions)
-[![Mobile CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/savdopro-mobile/quality.yml?branch=master&style=for-the-badge&label=Mobile%20CI)](https://github.com/SarvarUrinboyev/savdopro-mobile/actions)
-[![SlopGuard CI](https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/slopguard/slopguard.yml?branch=main&style=for-the-badge&label=SlopGuard%20CI)](https://github.com/SarvarUrinboyev/slopguard/actions)
+<p align="center">
+  <a href="https://sarvarurinboyev.github.io/portfolio/"><img src="https://img.shields.io/badge/Portfolio-Live-72f6b1?style=for-the-badge&logo=github" alt="Portfolio"></a>
+  <a href="https://github.com/SarvarUrinboyev/savdopro/actions"><img src="https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/savdopro/ci.yml?branch=main&style=for-the-badge&label=SavdoPRO%20CI" alt="SavdoPRO CI"></a>
+  <a href="https://github.com/SarvarUrinboyev/tezgo-backend/actions"><img src="https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/tezgo-backend/ci.yml?branch=main&style=for-the-badge&label=TezGo%20CI" alt="TezGo CI"></a>
+  <a href="https://github.com/SarvarUrinboyev/savdopro-mobile/actions"><img src="https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/savdopro-mobile/quality.yml?branch=master&style=for-the-badge&label=Mobile%20CI" alt="Mobile CI"></a>
+  <a href="https://github.com/SarvarUrinboyev/slopguard/actions"><img src="https://img.shields.io/github/actions/workflow/status/SarvarUrinboyev/slopguard/slopguard.yml?branch=main&style=for-the-badge&label=SlopGuard%20CI" alt="SlopGuard CI"></a>
+</p>
+
+> **Production over demos.** Every system below is live or pilot-ready — with automated tests, database migrations, CI, and observability, not a tutorial project. Trading/proprietary code stays private; what's public is built to be read.
 
 ## Qisqacha
 
@@ -23,6 +30,18 @@ Muhandislik yondashuvim:
 - proprietary kod va real foydalanuvchi ma’lumotlarini public portfoliodan ajratish.
 
 **Portfolio:** [sarvarurinboyev.github.io/portfolio](https://sarvarurinboyev.github.io/portfolio/)
+
+---
+
+## 🤖 AI-Augmented Delivery
+
+I work the way modern software teams are heading: **I orchestrate AI coding agents (Claude Code) as a force multiplier — and I own every line that ships.**
+
+- **I architect; agents accelerate.** I decide the design, data model, and trade-offs. Agents help me implement faster across a large codebase — then I review, test, and harden.
+- **Velocity *with* rigor.** AI lets one engineer move like a small team — but the tests, the penetration tests, the OWASP hardening, the CI gates are *enforced*, not skipped. Speed never replaces verification.
+- **The right division of labour.** Probabilistic AI handles reasoning and drafting; deterministic code and tests handle correctness. That separation is *why* the output is reliable.
+
+> For a Ministry of Digital Technologies, this is the point: AI-augmented engineers ship more, faster — **provided** they bring the judgment, ownership, and verification discipline. That is exactly how I work.
 
 ---
 
@@ -72,7 +91,7 @@ O‘zbekiston bozoridagi avtomobillar uchun ko‘p tilli diagnostika yordamchisi
 
 - Python 3.12, FastAPI, aiogram, LangGraph, PostgreSQL/pgvector, Redis
 - RAG, multimodal input va trust-weighted knowledge retrieval
-- **826 unit tests**, **11/11 offline smoke checks**, Ruff va mypy quality gates
+- **783 unit tests**, offline smoke-test gate, Ruff va mypy quality gates
 - source code proprietary va private; portfolio’da faqat sanitizatsiya qilingan case study berilgan
 
 ### ChemAcademy — education and certification platform
